@@ -170,7 +170,7 @@ return (
 ...
 ```
 
-We’ll update our UI to add buttons that toggle our state. We’ll also add the styleProps to the UIKit. Instead of returning null when our video call state is false, let’s add an <h3> tag to start the call once the call has ended by updating our state.
+We’ll update our UI to add buttons that toggle our state. We’ll also add the styleProps to the UIKit. Instead of returning null when our video call state is false, let’s add an \<h3\> tag to start the call once the call has ended by updating our state.
 
 Here’s the updated styling if you want to follow along:
 
