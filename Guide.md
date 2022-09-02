@@ -196,41 +196,7 @@ If you’re using the Agora Web UIKit in production, we strongly recommend using
 
 If you don’t have a token server, you can use the [tokenUrl](https://agoraio-community.github.io/Web-React-UIKit/interfaces/RtcPropsInterface.html#tokenUrl) property. This can be used to automatically fetch a new access token for the channel and renew it if it is going to expire soon. The functionality for requesting a new token expects the token to follow the URL scheme in the prebuilt Golang token server found on GitHub: [AgoraIO-Community/agora-token-service](https://github.com/AgoraIO-Community/agora-token-service). You can deploy it in two clicks to Heroku using [this link](https://www.heroku.com/deploy/?template=https://github.com/AgoraIO-Community/agora-token-service).
 
-### Using the Web UIKit Without React
-
-The Agora Web UIKit is also available as a web component to be used with websites built with vanilla JavaScript or a framework like Angular, Vue, or Avelte. To add video calling to your website, just import the web component as a script. You can then use the web component in your DOM by passing in your Agora App ID and channel name:
-
-```jsx
-...
-  <body>
-    <script src="agora-uikit.js"></script>
-    <agora-react-web-uikit
-      style="width: 100%; height: 100vh; display: flex;"
-      appId=''
-      channel='test'
-    />
-    <script>
-      // select web component
-      const el = document.querySelector('agora-react-web-uikit');
-      
-      // alternatively you can do this to pass props
-      // el.appId = '<Your App ID>'
-      
-      // Add event listener and subscribe to custom event
-      el.addEventListener('agoraUIKitEndcall', (e) => {
-        console.log('hello from html')
-        // handle endcall event
-        el.remove();
-      });
-    </script>
-...
-```
-
-You can access the web component element in JS and update object properties. This lets you programmatically update props, which can be useful in building your buttons to update the user role in a live stream, for example. You can add event listeners for the end call button to handle what happens when the user clicks that button. We’re looking forward to your feedback, you can open a feature request for us to add more RTC events to the web component release.
-
-There are a few limitations with web components for now. Everything we’ve talked about so far is supported, but the next section is React-specific. We’ll keep adding features and supporting this version of the UIKit alongside the react release, based on your feedback.
-
-## Advanced: Recomposing the UIKit
+## Recomposing the UIKit
 
 If you need finer control or want to build a custom layout for your application that the AgoraUIKit component doesn’t support yet, you can extract and use individual components that make up the UIKit and recompose them together to build your own custom solution without worrying about managing the SDK.
 
@@ -303,8 +269,13 @@ const VideocallUI = () => {
 
   return (
     <RtcConfigure callActive={rtcProps.callActive}>
-      <RenderVideos />
-      <LocalControls />
+      <LocalUserContext>
+        <RtmConfigure>
+          <PopUp />
+          <RenderVideos />
+          <LocalControls />
+        </RtmConfigure>
+      </LocalUserContext>
     </RtcConfigure>
   )
 }
