@@ -37,3 +37,14 @@ This will disable features like remote mute and usernames.
             }}
 ...
 ```
+## How do I get notified when a user leaves?
+You can use the `callbacks` prop in the UIKits to listen to the [`user_unpublished`](https://agoraio-community.github.io/VideoUIKit-Web-React/interfaces/_internal_.RtcEventsInterface.html#user_unpublished) event on Web. These might be slightly delayed due to the way our SDK handles tab-close action.
+The syntax would like this for React (Web):
+```
+<AgoraUIKit 
+  rtcProps={rtcProps}
+  callbacks={{
+    "user_unpublished": (user, mediaType) => {console.log(user, mediaType)},
+  }}
+/>
+```
